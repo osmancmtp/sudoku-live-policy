@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Sudoku Live — Privacy / Gizlilik</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#e5e7eb;--brand:#ff7a00}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:#f7f8fa;color:var(--ink);
+    font:500 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    overflow-x:hidden; touch-action:pan-y; overscroll-behavior-y:contain;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:18px 12px 32px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  h1{margin:0;font:900 clamp(22px,5vw,32px)/1.15 system-ui}
+  .row{display:flex;gap:8px;align-items:center}
+  .btn{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+  .btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+  select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font-weight:800}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 16px rgba(15,23,42,.05)}
+  h2{margin:16px 0 8px;font-size:18px}
+  ul{padding-left:18px;margin:8px 0}
+  .muted{color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="title">Gizlilik Politikası</h1>
+      <div class="row">
+        <a class="btn" href="menu.html" id="backMenu">Menü</a>
+        <select id="langSel" aria-label="Language">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+          <option value="ar">العربية</option>
+          <option value="zh">简体中文</option>
+        </select>
+        <button class="btn brand" id="saveBtn">OK</button>
+      </div>
+    </header>
+
+    <div class="card" id="content"><!-- JS dolduruyor --></div>
+    <p class="muted" id="foot"></p>
+  </div>
+
+<script>
+/* --- Çok dilli içerik --- */
+const STR={
+  tr:{title:"Gizlilik Politikası",foot:"Yürürlük: 2025-08-22",
+    blocks:[
+      {h:"Toplanan Veriler",t:["Cihaz bilgisi (model, işletim sistemi, dil/ülke), anonim tanımlayıcılar.","Oyun istatistikleri (skorlar, maç sonuçları, çökme logları).","Abonelik/PRO durumu (işlem kimlikleri mağaza tarafında saklanır)."]},
+      {h:"İşleme Amaçları",t:["Hizmeti sunmak ve geliştirmek; eşleştirme ve hile tespiti.","Performans ve çökme analizi; istatistiksel raporlama.","Faturalama ve abonelik yönetimi."]},
+      {h:"Paylaşılan Taraflar",t:["Ödeme/abonelik sağlayıcıları (Google/Apple).","Analitik ve çökme raporlama (örn. Firebase Crashlytics).","Barındırma ve içerik dağıtım (CDN)."]},
+      {h:"Haklarınız",t:["Verilerinize erişim, düzeltme, silme ve işlemeye itiraz hakları.","İletişim: support@ornek.com"]}
+    ]},
+  en:{title:"Privacy Policy",foot:"Effective: 2025-08-22",
+    blocks:[
+      {h:"Data We Collect",t:["Device info (model, OS, language/region), anonymous identifiers.","Gameplay statistics (scores, match results, crash logs).","Subscription/PRO status (transaction IDs kept by the store)."]},
+      {h:"Purposes",t:["Provide and improve the service; matchmaking and anti-cheat.","Performance/crash analytics; statistical reporting.","Billing and subscription management."]},
+      {h:"Sharing",t:["Payment/subscription providers (Google/Apple).","Analytics & crash reporting (e.g., Firebase Crashlytics).","Hosting and content delivery (CDN)."]},
+      {h:"Your Rights",t:["Access, rectification, erasure, objection to processing.","Contact: support@ornek.com"]}
+    ]},
+  de:{title:"Datenschutzerklärung",foot:"Gültig ab: 22.08.2025",
+    blocks:[
+      {h:"Erhobene Daten",t:["Geräteinfos (Modell, OS, Sprache/Region), anonyme Kennungen.","Spielstatistiken (Scores, Match-Ergebnisse, Crash-Logs).","PRO/Abostatus (Transaktions-IDs beim Store)."]},
+      {h:"Zwecke",t:["Bereitstellung/Verbesserung; Matchmaking & Anti-Cheat.","Performance-/Crash-Analyse; Statistik.","Abrechnung und Abo-Verwaltung."]},
+      {h:"Weitergabe",t:["Zahlungs-/Abo-Anbieter (Google/Apple).","Analyse & Crash-Reporting (z. B. Crashlytics).","Hosting & CDN."]},
+      {h:"Ihre Rechte",t:["Auskunft, Berichtigung, Löschung, Widerspruch.","Kontakt: support@ornek.com"]}
+    ]},
+  fr:{title:"Politique de confidentialité",foot:"En vigueur : 22/08/2025",
+    blocks:[
+      {h:"Données collectées",t:["Infos appareil (modèle, OS, langue/région), identifiants anonymes.","Statistiques de jeu (scores, résultats, journaux de crash).","Statut d’abonnement/PRO (IDs conservés par la boutique)."]},
+      {h:"Finalités",t:["Fournir/améliorer le service ; matchmaking et anti-triche.","Analytique de performance/crash ; rapports statistiques.","Facturation et gestion d’abonnement."]},
+      {h:"Partage",t:["Prestataires de paiement/abonnement (Google/Apple).","Analytique & crash (ex. Crashlytics).","Hébergement et diffusion (CDN)."]},
+      {h:"Vos droits",t:["Accès, rectification, effacement, opposition.","Contact : support@ornek.com"]}
+    ]},
+  es:{title:"Política de privacidad",foot:"Vigencia: 22/08/2025",
+    blocks:[
+      {h:"Datos recopilados",t:["Información del dispositivo (modelo, SO, idioma/región), identificadores anónimos.","Estadísticas de juego (puntuaciones, resultados, registros de fallos).","Estado de suscripción/PRO (IDs de transacción guardados por la tienda)."]},
+      {h:"Fines",t:["Prestar y mejorar el servicio; emparejamiento y antitrampas.","Analítica de rendimiento/fallos; informes estadísticos.","Facturación y gestión de suscripciones."]},
+      {h:"Compartición",t:["Proveedores de pago/suscripción (Google/Apple).","Analítica y fallos (p. ej., Crashlytics).","Alojamiento y entrega de contenido (CDN)."]},
+      {h:"Tus derechos",t:["Acceso, rectificación, supresión, oposición al tratamiento.","Contacto: support@ornek.com"]}
+    ]},
+  pt:{title:"Política de privacidade",foot:"Vigente em: 22/08/2025",
+    blocks:[
+      {h:"Dados coletados",t:["Informações do dispositivo (modelo, SO, idioma/região), identificadores anônimos.","Estatísticas de jogo (pontuações, resultados, logs de falhas).","Status da assinatura/PRO (IDs mantidos pela loja)."]},
+      {h:"Finalidades",t:["Fornecer e melhorar o serviço; matchmaking e antitrapaça.","Análise de desempenho/falhas; relatórios estatísticos.","Faturamento e gestão de assinaturas."]},
+      {h:"Compartilhamento",t:["Provedores de pagamento/assinatura (Google/Apple).","Analytics e relatórios de falhas (ex.: Crashlytics).","Hospedagem e CDN."]},
+      {h:"Seus direitos",t:["Acesso, retificação, exclusão, objeção ao processamento.","Contato: support@ornek.com"]}
+    ]},
+  ar:{title:"سياسة الخصوصية",foot:"ساري المفعول: 22-08-2025",
+    blocks:[
+      {h:"البيانات التي نجمعها",t:["معلومات الجهاز (الطراز، النظام، اللغة/المنطقة) ومعرّفات مجهولة.","إحصاءات اللعب (النتائج، نتائج المباريات، سجلات الأعطال).","حالة الاشتراك/PRO (تخزَّن معرّفات المعاملة لدى المتجر)."]},
+      {h:"الأغراض",t:["تقديم الخدمة وتحسينها؛ المطابقة ومنع الغش.","تحليلات الأداء والأعطال؛ تقارير إحصائية.","الفوترة وإدارة الاشتراكات."]},
+      {h:"المشاركة",t:["مزودو الدفع/الاشتراك (Google/Apple).","التحليلات وتقارير الأعطال (مثل Crashlytics).","الاستضافة وتوصيل المحتوى (CDN)."]},
+      {h:"حقوقك",t:["الوصول، التصحيح، المحو، الاعتراض على المعالجة.","تواصل: support@ornek.com"]}
+    ]},
+  zh:{title:"隐私政策",foot:"生效日期：2025-08-22",
+    blocks:[
+      {h:"我们收集的数据",t:["设备信息（型号、系统、语言/地区）、匿名标识符。","游戏数据（分数、对局结果、崩溃日志）。","订阅/PRO 状态（交易 ID 由商店保存）。"]},
+      {h:"处理目的",t:["提供并改进服务；匹配与反作弊。","性能/崩溃分析；统计报表。","计费与订阅管理。"]},
+      {h:"共享",t:["支付/订阅提供商（Google/Apple）。","分析与崩溃上报（如 Crashlytics）。","托管与内容分发（CDN）。"]},
+      {h:"您的权利",t:["访问、更正、删除、反对处理。","联系：support@ornek.com"]}
+    ]}
+};
+const RTL=new Set(["ar"]);
+function pickLang(x){
+  const raw=(x||localStorage.getItem('lang')||navigator.language||'tr').toLowerCase();
+  const L=raw.slice(0,2); return STR[L]?L:'en';
+}
+function render(L){
+  const d=STR[L]; document.documentElement.lang=L;
+  document.documentElement.dir=RTL.has(L)?'rtl':'ltr';
+  document.getElementById('title').textContent=d.title;
+  document.getElementById('foot').textContent=d.foot;
+  const box=document.getElementById('content'); box.innerHTML='';
+  d.blocks.forEach(b=>{
+    const h=document.createElement('h2'); h.textContent=b.h; box.appendChild(h);
+    const ul=document.createElement('ul'); b.t.forEach(t=>{const li=document.createElement('li'); li.textContent=t; ul.appendChild(li);});
+    box.appendChild(ul);
+  });
+  document.getElementById('backMenu').textContent = (L==='tr'?'Menü':
+    L==='de'?'Menü':L==='fr'?'Menu':L==='es'?'Menú':L==='pt'?'Menu':L==='ar'?'القائمة':L==='zh'?'菜单':'Menu');
+}
+function broadcast(L){
+  try{ localStorage.setItem('lang',L); localStorage.setItem('__i18n_ping',String(Date.now())); }catch{}
+  if(window.I18N && typeof I18N.apply==='function'){ try{ I18N.apply(L,document); }catch{} }
+  try{ if('BroadcastChannel' in window){ (window.__i18n_ch ||= new BroadcastChannel('i18n')).postMessage({t:'lang',v:L}); } }catch{}
+}
+(function init(){
+  const L=pickLang(new URLSearchParams(location.search).get('lang'));
+  const sel=document.getElementById('langSel'); sel.value=L; render(L);
+  sel.addEventListener('change',e=>render(e.target.value));
+  document.getElementById('saveBtn').addEventListener('click',()=>{
+    const L=sel.value; broadcast(L); render(L);
+  });
+  // file:// için dinleyiciler
+  window.addEventListener('storage',e=>{ if(e.key==='lang'||e.key==='__i18n_ping'){ render(pickLang()); sel.value=pickLang(); }});
+  if('BroadcastChannel' in window){ try{ (window.__i18n_ch ||= new BroadcastChannel('i18n')).onmessage=(ev)=>{ if(ev?.data?.t==='lang'){ render(pickLang()); sel.value=pickLang(); } }; }catch{} }
+  let last=localStorage.getItem('lang')||''; setInterval(()=>{ const cur=localStorage.getItem('lang')||''; if(cur!==last){last=cur; render(pickLang()); sel.value=pickLang();}},800);
+})();
+</script>
+</body>
+</html>

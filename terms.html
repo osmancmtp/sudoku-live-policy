@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Sudoku Live — Terms / Kullanım Şartları</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#e5e7eb;--brand:#ff7a00}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:#f7f8fa;color:var(--ink);
+    font:500 16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    overflow-x:hidden; touch-action:pan-y; overscroll-behavior-y:contain;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:18px 12px 32px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  h1{margin:0;font:900 clamp(22px,5vw,32px)/1.15 system-ui}
+  .row{display:flex;gap:8px;align-items:center}
+  .btn{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+  .btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+  select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font-weight:800}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 16px rgba(15,23,42,.05)}
+  h2{margin:16px 0 8px;font-size:18px}
+  ul{padding-left:18px;margin:8px 0}
+  .muted{color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="title">Kullanım Şartları</h1>
+      <div class="row">
+        <a class="btn" href="menu.html" id="backMenu">Menü</a>
+        <select id="langSel" aria-label="Language">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+          <option value="ar">العربية</option>
+          <option value="zh">简体中文</option>
+        </select>
+        <button class="btn brand" id="saveBtn">OK</button>
+      </div>
+    </header>
+
+    <div class="card" id="content"><!-- JS dolduruyor --></div>
+    <p class="muted" id="foot"></p>
+  </div>
+
+<script>
+/* --- Çok dilli içerik --- */
+const STR={
+  tr:{title:"Kullanım Şartları",foot:"Yürürlük: 2025-08-22",
+    blocks:[
+      {h:"Koşullar",t:["Uygulamayı kullanarak bu şartları kabul etmiş sayılırsınız.","Hesap sahibi 18 yaşından büyük olmalıdır."]},
+      {h:"Yasaklı Davranışlar",t:["Hile, otomasyon, tersine mühendislik ve kötüye kullanım yasaktır.","Topluluk kurallarına aykırı davranış hesap kısıtlamasına yol açabilir."]},
+      {h:"PRO Abonelik",t:["Abonelik otomatik yenilenir; iptal ilgili mağaza üzerinden yapılır.","Ücretler yerel para biriminde gösterilir; indirim dönemleri uygulanabilir."]},
+      {h:"Sorumluluk",t:["Hizmet \"olduğu gibi\" sunulur; kesinti/erişim sorunlarında tazmin sorumluluğu doğmaz.","Yasal zorunluluklar saklıdır."]},
+      {h:"Uyuşmazlık",t:["Uyuşmazlıklar yerel hukuk ve yetkili mahkemeler kapsamında çözülür."]}
+    ]},
+  en:{title:"Terms of Service",foot:"Effective: 2025-08-22",
+    blocks:[
+      {h:"Conditions",t:["By using the app you agree to these terms.","Account holder must be 18+."]},
+      {h:"Prohibited Conduct",t:["Cheating, automation, reverse engineering and abuse are prohibited.","Breaking community rules may lead to account restrictions."]},
+      {h:"PRO Subscription",t:["Subscriptions renew automatically; cancel via the platform store.","Prices are shown in local currency; promo periods may apply."]},
+      {h:"Liability",t:["Service is provided \"as is\"; we are not liable for outages or access issues.","Mandatory legal obligations remain reserved."]},
+      {h:"Disputes",t:["Disputes are governed by local laws and competent courts."]}
+    ]},
+  de:{title:"Nutzungsbedingungen",foot:"Gültig ab: 22.08.2025",
+    blocks:[
+      {h:"Bedingungen",t:["Durch die Nutzung der App akzeptieren Sie diese Bedingungen.","Kontoinhaber*in muss 18+ sein."]},
+      {h:"Verbotenes Verhalten",t:["Cheats, Automatisierung, Reverse Engineering und Missbrauch sind verboten.","Verstöße gegen Community-Regeln können zu Einschränkungen führen."]},
+      {h:"PRO-Abo",t:["Abo verlängert sich automatisch; Kündigung über den Store.","Preise in Landeswährung; Aktionszeiträume möglich."]},
+      {h:"Haftung",t:["Dienst erfolgt „wie besehen“; keine Haftung für Ausfälle/Zugriff.","Gesetzliche Pflichten bleiben unberührt."]},
+      {h:"Streitigkeiten",t:["Es gilt lokales Recht und der zuständige Gerichtsstand."]}
+    ]},
+  fr:{title:"Conditions d’utilisation",foot:"En vigueur : 22/08/2025",
+    blocks:[
+      {h:"Conditions",t:["En utilisant l’app, vous acceptez ces conditions.","Le titulaire du compte doit avoir 18 ans ou plus."]},
+      {h:"Comportements interdits",t:["Triche, automatisation, rétro-ingénierie et abus interdits.","Le non-respect des règles peut entraîner des restrictions."]},
+      {h:"Abonnement PRO",t:["Renouvellement automatique ; résiliation via la boutique de la plateforme.","Prix en devise locale ; périodes promotionnelles possibles."]},
+      {h:"Responsabilité",t:["Service fourni « en l’état » ; aucune responsabilité en cas d’indisponibilité.","Les obligations légales impératives restent réservées."]},
+      {h:"Litiges",t:["Les litiges sont régis par le droit local et les tribunaux compétents."]}
+    ]},
+  es:{title:"Términos de servicio",foot:"Vigencia: 22/08/2025",
+    blocks:[
+      {h:"Condiciones",t:["Al usar la app aceptas estos términos.","La persona titular de la cuenta debe ser mayor de 18."]},
+      {h:"Conducta prohibida",t:["Prohibido hacer trampas, automatizar, ingeniería inversa y abusos.","Las infracciones a las normas pueden restringir la cuenta."]},
+      {h:"Suscripción PRO",t:["Se renueva automáticamente; cancela en la tienda de la plataforma.","Precios en moneda local; pueden aplicarse promociones."]},
+      {h:"Responsabilidad",t:["El servicio se ofrece «tal cual»; no somos responsables de caídas o accesos.","Se reservan las obligaciones legales obligatorias."]},
+      {h:"Disputas",t:["Los conflictos se rigen por las leyes locales y tribunales competentes."]}
+    ]},
+  pt:{title:"Termos de uso",foot:"Vigente em: 22/08/2025",
+    blocks:[
+      {h:"Condições",t:["Ao usar o app você concorda com estes termos.","O titular da conta deve ter 18+."]},
+      {h:"Condutas proibidas",t:["Proibidos trapaças, automação, engenharia reversa e abuso.","Quebras das regras podem restringir a conta."]},
+      {h:"Assinatura PRO",t:["Renovação automática; cancele na loja da plataforma.","Preços em moeda local; podem haver promoções."]},
+      {h:"Responsabilidade",t:["Serviço fornecido \"no estado\"; sem responsabilidade por indisponibilidade.","Obrigações legais obrigatórias permanecem."]},
+      {h:"Disputas",t:["Regidas pelas leis locais e tribunais competentes."]}
+    ]},
+  ar:{title:"شروط الخدمة",foot:"ساري المفعول: 22-08-2025",
+    blocks:[
+      {h:"الشروط",t:["باستخدامك للتطبيق فأنت توافق على هذه الشروط.","يجب أن يكون صاحب الحساب بعمر 18+‎."]},
+      {h:"سلوكيات محظورة",t:["يُحظر الغش والأتمتة والهندسة العكسية وإساءة الاستخدام.","مخالفة قواعد المجتمع قد تؤدي لتقييد الحساب."]},
+      {h:"اشتراك PRO",t:["يتجدد تلقائيًا؛ الإلغاء عبر متجر المنصة.","تُعرض الأسعار بالعملة المحلية وقد تُطبق عروض."]},
+      {h:"المسؤولية",t:["الخدمة كما هي؛ لا نتحمل مسؤولية الانقطاع أو مشاكل الوصول.","تبقى الالتزامات القانونية الإلزامية محفوظة."]},
+      {h:"النزاعات",t:["تُحكم القوانين المحلية والمحاكم المختصة أي نزاع."]}
+    ]},
+  zh:{title:"服务条款",foot:"生效日期：2025-08-22",
+    blocks:[
+      {h:"条件",t:["使用本应用即表示同意本条款。","账户持有人须年满18周岁。"]},
+      {h:"禁止行为",t:["禁止作弊、自动化、逆向工程及滥用。","违反社区规则可能导致账户受限。"]},
+      {h:"PRO 订阅",t:["订阅自动续费；可在平台商店取消。","价格以本地货币显示；可能有促销期。"]},
+      {h:"责任",t:["服务按“原样”提供；对中断/访问问题不承担责任。","依法必须承担的义务不受影响。"]},
+      {h:"争议",t:["争议受当地法律及有管辖权法院管辖。"]}
+    ]}
+};
+const RTL=new Set(["ar"]);
+function pickLang(x){
+  const raw=(x||localStorage.getItem('lang')||navigator.language||'tr').toLowerCase();
+  const L=raw.slice(0,2); return STR[L]?L:'en';
+}
+function render(L){
+  const d=STR[L]; document.documentElement.lang=L;
+  document.documentElement.dir=RTL.has(L)?'rtl':'ltr';
+  document.getElementById('title').textContent=d.title;
+  document.getElementById('foot').textContent=d.foot;
+  const box=document.getElementById('content'); box.innerHTML='';
+  d.blocks.forEach(b=>{
+    const h=document.createElement('h2'); h.textContent=b.h; box.appendChild(h);
+    const ul=document.createElement('ul'); b.t.forEach(t=>{const li=document.createElement('li'); li.textContent=t; ul.appendChild(li);});
+    box.appendChild(ul);
+  });
+  // Menü metni
+  document.getElementById('backMenu').textContent = (L==='tr'?'Menü':
+    L==='de'?'Menü':L==='fr'?'Menu':L==='es'?'Menú':L==='pt'?'Menu':L==='ar'?'القائمة':L==='zh'?'菜单':'Menu');
+}
+function broadcast(L){
+  try{ localStorage.setItem('lang',L); localStorage.setItem('__i18n_ping',String(Date.now())); }catch{}
+  if(window.I18N && typeof I18N.apply==='function'){ try{ I18N.apply(L,document); }catch{} }
+  try{ if('BroadcastChannel' in window){ (window.__i18n_ch ||= new BroadcastChannel('i18n')).postMessage({t:'lang',v:L}); } }catch{}
+}
+(function init(){
+  const L=pickLang(new URLSearchParams(location.search).get('lang'));
+  const sel=document.getElementById('langSel'); sel.value=L; render(L);
+  sel.addEventListener('change',e=>render(e.target.value));
+  document.getElementById('saveBtn').addEventListener('click',()=>{
+    const L=sel.value; broadcast(L); render(L);
+  });
+  // file:// için dinleyiciler
+  window.addEventListener('storage',e=>{ if(e.key==='lang'||e.key==='__i18n_ping'){ render(pickLang()); sel.value=pickLang(); }});
+  if('BroadcastChannel' in window){ try{ (window.__i18n_ch ||= new BroadcastChannel('i18n')).onmessage=(ev)=>{ if(ev?.data?.t==='lang'){ render(pickLang()); sel.value=pickLang(); } }; }catch{} }
+  let last=localStorage.getItem('lang')||''; setInterval(()=>{ const cur=localStorage.getItem('lang')||''; if(cur!==last){last=cur; render(pickLang()); sel.value=pickLang();}},800);
+})();
+</script>
+</body>
+</html>
